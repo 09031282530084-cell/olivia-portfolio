@@ -1,3 +1,4 @@
+// data pengalaman, kalau mau menambah cukup tambah satu blok di sini
 const pengalaman = [
   {
     nama: "HIMSI",
