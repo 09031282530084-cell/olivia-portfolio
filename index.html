@@ -1,398 +1,148 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <meta name="description" content="Portofolio Olivia Dwi Lestari Jeniferiska, mahasiswa Sistem Informasi Universitas Sriwijaya yang tertarik pada Web Development.">
-
-  <meta name="author" content="Olivia Dwi Lestari Jeniferiska">
-
-  <title>Olivia Dwi Lestari Jeniferiska | Portfolio</title>
-
+  <meta name="description" content="Portofolio Olivia Dwi Lestari Jeniferiska, mahasiswa Sistem Informasi Universitas Sriwijaya.">
+  <meta name="theme-color" content="#fff6f8">
+  <meta property="og:title" content="Olivia Dwi Lestari Jeniferiska">
+  <meta property="og:description" content="Portofolio mahasiswa Sistem Informasi Universitas Sriwijaya: proyek web, pengalaman organisasi, dan prestasi.">
+  <meta property="og:type" content="website">
+  <title>Olivia Dwi Lestari Jeniferiska</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎀%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fredoka:wght@400;500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- skrip kecil biasa (bukan module) supaya tema pilihan langsung terpasang dan layar tidak berkedip -->
+  <script src="js/tema-awal.js"></script>
 </head>
-
 <body>
+  <a class="lompat" href="#konten">Lompat ke konten</a>
 
-  <!-- NAVIGASI -->
   <header class="topbar">
-    <a class="logo" href="#beranda">olivia 🎀</a>
-
+    <a class="logo" href="#beranda">olivia <span aria-hidden="true">🎀</span></a>
     <div class="tema" role="group" aria-label="Pilih warna website">
-      <button class="titik" data-tema="pink" aria-label="Warna pink" aria-pressed="true"></button>
-      <button class="titik" data-tema="lilac" aria-label="Warna lilac" aria-pressed="false"></button>
-      <button class="titik" data-tema="peach" aria-label="Warna peach" aria-pressed="false"></button>
+      <button type="button" class="titik" data-tema="pink" aria-label="Warna pink" aria-pressed="true"></button>
+      <button type="button" class="titik" data-tema="lilac" aria-label="Warna lilac" aria-pressed="false"></button>
+      <button type="button" class="titik" data-tema="peach" aria-label="Warna peach" aria-pressed="false"></button>
     </div>
-
-    <button
-      class="menu-btn"
-      id="menuBtn"
-      aria-expanded="false"
-      aria-controls="menu"
-      type="button">
-      Menu
-    </button>
-
+    <button type="button" class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
     <nav id="menu" class="nav" aria-label="Navigasi utama">
       <a href="#kenalan">Kenalan</a>
-      <a href="#pengalaman">Pengalaman</a>
       <a href="#proyek">Proyek</a>
+      <a href="#pengalaman">Pengalaman</a>
       <a href="#prestasi">Prestasi</a>
       <a href="#kontak">Kontak</a>
     </nav>
   </header>
 
+  <main id="konten">
+    <noscript><p class="catatan-js">Website ini memakai JavaScript untuk menampilkan proyek dan pengalaman. Aktifkan JavaScript di browser ya.</p></noscript>
 
-  <main>
-
-    <!-- BERANDA -->
-    <section id="beranda" class="hero">
-
-      <span class="hias h1" aria-hidden="true">✨</span>
-      <span class="hias h2" aria-hidden="true">🎀</span>
-      <span class="hias h3" aria-hidden="true">🌸</span>
-      <span class="hias h4" aria-hidden="true">💗</span>
-
+    <section id="beranda" class="hero" aria-labelledby="judul-beranda">
+      <span class="hias hias-1" aria-hidden="true">✨</span>
+      <span class="hias hias-2" aria-hidden="true">🎀</span>
+      <span class="hias hias-3" aria-hidden="true">🌸</span>
+      <span class="hias hias-4" aria-hidden="true">💗</span>
       <div class="hero-teks">
         <p class="catatan">haloow, salam kenal yaaa &gt;&lt;</p>
-
-        <h1>Aku Olivia 🎀</h1>
-
-        <p class="hero-isi">
-          Mahasiswa Sistem Informasi Universitas Sriwijaya yang tertarik
-          pada Web Development, teknologi, dan pengembangan ide kreatif.
-          Selain kuliah, aku juga aktif berorganisasi, menari, menulis puisi,
-          dan mengelola usaha kecil.
-        </p>
-
+        <h1 id="judul-beranda">Aku Olivia 🎀</h1>
+        <p class="hero-isi">Anak Sistem Informasi Unsri yang hobi nari, nulis puisi, dan ngurus usaha kecil kecilan. Scroll ke bawah yaa, isinya cerita aku semua &gt;&lt;</p>
         <div class="tombol-baris">
           <a class="tombol" href="#kenalan">Kenalan dulu</a>
           <a class="tombol kosong" href="#proyek">Lihat proyekku</a>
         </div>
       </div>
-
       <figure class="foto-bingkai">
-        <button
-          class="foto-tombol"
-          id="fotoBtn"
-          type="button"
-          aria-label="Klik fotoku untuk melihat animasi kamera">
-
-          <img
-            src="foto.png"
-            alt="Foto Olivia"
-            width="227"
-            height="456">
-
-          <span
-            class="kamera"
-            aria-hidden="true"
-            style="--kam-x: 42.3%; --kam-y: 28.9%">
+        <button type="button" class="foto-tombol" id="fotoBtn" aria-label="Klik fotoku, kameranya bisa cekrek">
+          <img src="img/foto.png" alt="Foto Olivia full body memakai bando pink sambil memegang gantungan kunci kamera mungil" width="227" height="456">
+          <span class="kamera" aria-hidden="true">
             <span class="kilat"></span>
+            <span class="bunyi">cekrek!</span>
           </span>
-
         </button>
-
         <span class="stiker pita" aria-hidden="true">🎀</span>
         <span class="stiker" aria-hidden="true">📷</span>
       </figure>
-
     </section>
 
-
-    <!-- TENTANG SAYA -->
-    <section id="kenalan" class="bagian">
-
-      <h2>Kenalan dulu yaa 🌸</h2>
-
+    <section id="kenalan" class="bagian" aria-labelledby="judul-kenalan">
+      <h2 id="judul-kenalan">Kenalan dulu yaa 🌸</h2>
       <div class="dua-kolom">
-
         <div>
-          <p>
-            Nama lengkapku Olivia Dwi Lestari Jeniferiska, tapi panggil
-            Olivia aja yaa &gt;&lt; Aku mahasiswa Program Studi Sistem
-            Informasi, Fakultas Ilmu Komputer, Universitas Sriwijaya
-            angkatan 2025. Saat ini aku sedang menjalani semester 3.
-          </p>
-
-          <p>
-            Dari dulu aku senang mengikuti kegiatan organisasi.
-            Keseharianku diisi dengan kuliah, kegiatan himpunan,
-            UKM seni, dan mengelola usaha kecil. Banyak hal yang
-            aku pelajari dari kegiatan tersebut, terutama tentang
-            kerja sama, tanggung jawab, dan manajemen waktu.
-          </p>
-
-          <p>
-            Aku tertarik pada Web Development karena senang membuat
-            sesuatu yang tidak hanya menarik secara visual, tetapi
-            juga bisa digunakan untuk membantu orang lain.
-            Pengalamanku membantu promosi dan pencatatan penjualan
-            di Princess Kitchen juga membuatku semakin tertarik
-            mengembangkan solusi digital.
-          </p>
+          <p>Nama lengkapku Olivia Dwi Lestari Jeniferiska, tapi panggil Olivia aja yaa &gt;&lt; Aku anak Sistem Informasi Fasilkom Unsri angkatan 2025, kelas reguler di kampus Indralaya. Sekarang lagi semester 3 dan sebentar lagi masuk semester 4.</p>
+          <p>Dari dulu aku betah banget ikut organisasi. Jadi hari hariku isinya kuliah, himpunan, UKM seni, sama ngurus dua usaha kecil. Capek sih, tapi seru banget!</p>
+          <p>Aku suka web karena senang bikin sesuatu yang beneran dipakai orang. Di Princess Kitchen aku bantu urus promosi dan pencatatan penjualan, dari situ aku jadi kepikiran buat belajar bikin websitenya sendiri.</p>
         </div>
-
         <div>
           <h3 class="judul-kecil">Yang aku bisa ✨</h3>
-
           <ul class="chip-list">
-            <li>HTML</li>
-            <li>CSS</li>
-            <li>JavaScript</li>
-            <li>C++</li>
-            <li>SQL (MySQL)</li>
-            <li>Public Speaking</li>
-            <li>Kepemimpinan</li>
-            <li>Kerja Tim</li>
-            <li>Manajemen Waktu</li>
-            <li>Problem Solving</li>
-            <li>Menulis Puisi</li>
-            <li>Tari Tradisional</li>
-            <li>Tari Modern</li>
-            <li>Akting</li>
+            <li>C++</li><li>SQL (MySQL)</li><li>Public speaking</li><li>Kepemimpinan</li>
+            <li>Kerja tim</li><li>Manajemen waktu</li><li>Problem solving</li>
+            <li>Menulis puisi</li><li>Tari tradisional</li><li>Tari modern</li><li>Akting</li><li>Catwalk</li>
           </ul>
-
           <h3 class="judul-kecil">Riwayat sekolah 🎒</h3>
-
           <ul class="sekolah">
-            <li>Universitas Sriwijaya, 2025–sekarang</li>
-            <li>SMA Srijaya Negara Palembang, 2022–2025</li>
-            <li>SMP Islam Azzahrah 2 Palembang, 2019–2022</li>
+            <li>Universitas Sriwijaya, 2025 sampai sekarang</li>
+            <li>SMA Srijaya Negara Palembang, 2022 sampai 2025</li>
+            <li>SMP Islam Azzahrah 2 Palembang, 2019 sampai 2022</li>
           </ul>
         </div>
-
       </div>
     </section>
 
+    <section id="proyek" class="bagian" aria-labelledby="judul-proyek">
+      <h2 id="judul-proyek">Proyek yang pernah aku bikin 💻</h2>
+      <div class="kartu-grid" id="daftarProyek"></div>
+    </section>
 
-    <!-- PENGALAMAN -->
-    <section id="pengalaman" class="bagian">
-
-      <h2>Pengalamanku 🎀</h2>
-
+    <section id="pengalaman" class="bagian" aria-labelledby="judul-pengalaman">
+      <h2 id="judul-pengalaman">Pengalamanku 🎀</h2>
       <div class="filter-baris" role="group" aria-label="Filter pengalaman">
-
-        <button class="filter aktif" data-filter="semua" type="button">
-          Semua
-        </button>
-
-        <button class="filter" data-filter="kampus" type="button">
-          Kampus 🎓
-        </button>
-
-        <button class="filter" data-filter="usaha" type="button">
-          Usaha 🛍️
-        </button>
-
-        <button class="filter" data-filter="sekolah" type="button">
-          Sekolah 🏫
-        </button>
-
+        <button type="button" class="filter" data-filter="semua" aria-pressed="true">Semua</button>
+        <button type="button" class="filter" data-filter="kampus" aria-pressed="false">Kampus 🎓</button>
+        <button type="button" class="filter" data-filter="usaha" aria-pressed="false">Usaha 🛍️</button>
+        <button type="button" class="filter" data-filter="sekolah" aria-pressed="false">Sekolah 🏫</button>
       </div>
-
+      <p class="sr-only" id="infoFilter" role="status"></p>
       <div class="kartu-grid" id="daftarPengalaman"></div>
-
     </section>
 
-
-    <!-- PROYEK -->
-    <section id="proyek" class="bagian projects-section">
-
-      <div class="section-heading">
-        <p class="section-label">MY WORK ✨</p>
-
-        <h2>Proyek yang Pernah Aku Buat 💻</h2>
-
-        <p>
-          Beberapa proyek website yang menjadi bagian dari proses
-          belajarku dalam memahami Web Development dan membuat
-          solusi digital.
-        </p>
-      </div>
-
-      <div class="projects-container">
-
-        <!-- PROYEK PULSE -->
-        <article class="project-card">
-
-          <div class="project-preview">
-            <img
-              src="assets/pulse.png"
-              alt="Tampilan website PULSE"
-              loading="lazy">
-          </div>
-
-          <div class="project-content">
-
-            <span class="project-category">Website Project</span>
-
-            <h3>PULSE — BEM Ilmu Keperawatan UNSRI</h3>
-
-            <p>
-              Proyek website yang dirancang sebagai media penyampaian
-              aspirasi dan pengaduan mahasiswa. Proyek ini menjadi
-              salah satu pengalaman belajarku dalam menyusun tampilan
-              website dan mengembangkan interaksi menggunakan JavaScript.
-            </p>
-
-            <div class="project-tech">
-              <span>HTML</span>
-              <span>CSS</span>
-              <span>JavaScript</span>
-            </div>
-
-            <div class="project-actions">
-
-              <a
-                href="https://09031282530084-cell.github.io/portofolio-web-2/"
-                class="project-link"
-                target="_blank"
-                rel="noopener noreferrer">
-                Live Demo ↗
-              </a>
-
-              <a
-                href="https://github.com/09031282530084-cell/portofolio-web-2"
-                class="project-link secondary"
-                target="_blank"
-                rel="noopener noreferrer">
-                Source Code ↗
-              </a>
-
-            </div>
-
-          </div>
-        </article>
-
-
-        <!-- PROYEK KOSTKU -->
-        <article class="project-card">
-
-          <div class="project-preview">
-            <img
-              src="assets/kostku.png"
-              alt="Tampilan website KostKu"
-              loading="lazy">
-          </div>
-
-          <div class="project-content">
-
-            <span class="project-category">Website Project</span>
-
-            <h3>KostKu — Website Pencarian Kost</h3>
-
-            <p>
-              Proyek website yang dirancang untuk membantu pengguna
-              menemukan informasi tempat kost. Melalui proyek ini,
-              aku belajar menyusun halaman website, menampilkan
-              informasi properti, dan membuat tampilan yang mudah digunakan.
-            </p>
-
-            <div class="project-tech">
-              <span>HTML</span>
-              <span>CSS</span>
-              <span>JavaScript</span>
-            </div>
-
-            <div class="project-actions">
-
-              <a
-                href="https://09031282530084-cell.github.io/portofolio-web/"
-                class="project-link"
-                target="_blank"
-                rel="noopener noreferrer">
-                Live Demo ↗
-              </a>
-
-              <a
-                href="https://github.com/09031282530084-cell/portofolio-web"
-                class="project-link secondary"
-                target="_blank"
-                rel="noopener noreferrer">
-                Source Code ↗
-              </a>
-
-            </div>
-
-          </div>
-        </article>
-
-      </div>
-    </section>
-
-
-    <!-- PRESTASI -->
-    <section id="prestasi" class="bagian">
-
-      <h2>Prestasi 🏆</h2>
-
+    <section id="prestasi" class="bagian" aria-labelledby="judul-prestasi">
+      <h2 id="judul-prestasi">Prestasi 🏆</h2>
       <ul class="prestasi">
         <li>Juara 1 FLS2N Tingkat Nasional, Seni Tari</li>
-        <li>Juara 1 Penulis Terbaik Kompetisi Cipta Puisi Pelajar SMA Tingkat Nasional</li>
-        <li>Juara 1 Creative Dance Solo, HIMSI Fasilkom UNSRI</li>
+        <li>Juara 1 Penulis Terbaik Kompetisi Cipta Puisi pelajar SMA Tingkat Nasional</li>
+        <li>Juara 1 Creative Dance Solo, HIMSI Fasilkom Unsri</li>
         <li>Juara 1 Fashion Show KKN UIN Raden Fatah Palembang</li>
         <li>Juara 2 Lomba Busana Muslim, Lomba Pesantren Ramadhan</li>
         <li>Award of Completion Business Process Modeling (Bizagi E-learning)</li>
       </ul>
-
     </section>
 
-
-    <!-- KONTAK -->
-    <section id="kontak" class="bagian">
-
-      <h2>Kontakku 💌</h2>
-
-      <p class="email-baris">
-        <span class="label">Email</span>
-
-        <a
-          id="emailTeks"
-          href="mailto:peningpalak32@gmail.com">
-          peningpalak32@gmail.com
-        </a>
-
-        <button
-          class="tombol kecil"
-          id="salinBtn"
-          type="button">
-          Salin email
-        </button>
-      </p>
-
-      <p class="email-baris">
-        <span class="label">Instagram</span>
-
-        <a
-          href="https://instagram.com/oliviajnfrska_"
-          target="_blank"
-          rel="noopener noreferrer">
-          @oliviajnfrska_
-        </a>
-      </p>
-
+    <section id="kontak" class="bagian" aria-labelledby="judul-kontak">
+      <h2 id="judul-kontak">Kontakku 💌</h2>
+      <ul class="kontak-daftar">
+        <li class="kontak-baris">
+          <span class="label">Email</span>
+          <a id="emailTeks" href="mailto:peningpalak32@gmail.com">peningpalak32@gmail.com</a>
+          <button type="button" class="tombol kecil" id="salinBtn">Salin email</button>
+          <span class="sr-only" id="salinStatus" role="status"></span>
+        </li>
+        <li class="kontak-baris">
+          <span class="label">Instagram</span>
+          <a href="https://instagram.com/oliviajnfrska_" target="_blank" rel="noopener noreferrer">@oliviajnfrska_</a>
+        </li>
+      </ul>
     </section>
-
   </main>
 
-
-  <!-- FOOTER -->
   <footer class="kaki">
-    <p>🌸 🎀 🌸</p>
-    <p>Made with love by Olivia © 2026</p>
+    <p class="kaki-hias" aria-hidden="true">🌸 🎀 🌸</p>
+    <p class="kaki-teks">© 2026 Olivia Dwi Lestari Jeniferiska</p>
   </footer>
 
-
-  <!-- JAVASCRIPT -->
-  <script src="script.js"></script>
-
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>

@@ -140,45 +140,112 @@ tombolFilter.forEach(function (tombol) {
   tombol.addEventListener("click", function () {
     tombolFilter.forEach(function (t) {
       t.classList.remove("aktif");
+      t.setAttribute("aria-pressed", "false");
     });
 
     tombol.classList.add("aktif");
+    tombol.setAttribute("aria-pressed", "true");
     tampilkan(tombol.dataset.filter);
   });
 });
 
 // Menu untuk layar kecil
+function aturMenu(buka) {
+  menu.classList.toggle("buka", buka);
+  menuBtn.setAttribute("aria-expanded", String(buka));
+}
+
 menuBtn.addEventListener("click", function () {
-  const terbuka = menu.classList.toggle("buka");
-  menuBtn.setAttribute("aria-expanded", terbuka);
+  aturMenu(!menu.classList.contains("buka"));
 });
 
+// Menutup menu saat memilih tautan
 menu.addEventListener("click", function (e) {
-  if (e.target.tagName === "A") {
-    menu.classList.remove("buka");
-    menuBtn.setAttribute("aria-expanded", false);
+  if (e.target.closest("a")) aturMenu(false);
+});
+
+// Menutup menu dengan tombol Escape
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && menu.classList.contains("buka")) {
+    aturMenu(false);
+    menuBtn.focus();
   }
 });
 
-// Tombol salin email
-salinBtn.addEventListener("click", function () {
-  const email = document.getElementById("emailTeks").textContent;
+// Menutup menu saat mengetuk bagian lain halaman
+document.addEventListener("click", function (e) {
+  if (
+    menu.classList.contains("buka") &&
+    !menu.contains(e.target) &&
+    !menuBtn.contains(e.target)
+  ) {
+    aturMenu(false);
+  }
+});
 
-  navigator.clipboard.writeText(email).then(function () {
+// Menu tertutup otomatis saat layar menjadi lebar
+window.matchMedia("(min-width: 761px)").addEventListener("change", function () {
+  aturMenu(false);
+});
+
+// Menyalin teks. Cara modern dulu, lalu cara cadangan kalau tidak tersedia
+function salinTeks(teks) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(teks);
+  }
+
+  return new Promise(function (berhasil, gagal) {
+    const area = document.createElement("textarea");
+    area.value = teks;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, teks.length);
+
+    const ok = document.execCommand("copy");
+    area.remove();
+
+    if (ok) berhasil();
+    else gagal(new Error("Penyalinan ditolak browser"));
+  });
+}
+
+// Memblok teks email supaya mudah disalin manual
+function pilihTeks(el) {
+  const rentang = document.createRange();
+  rentang.selectNodeContents(el);
+  const seleksi = window.getSelection();
+  seleksi.removeAllRanges();
+  seleksi.addRange(rentang);
+}
+
+// Tombol salin email
+let pengaturSalin = null;
+
+function kembalikanTombolSalin() {
+  clearTimeout(pengaturSalin);
+  pengaturSalin = setTimeout(function () {
+    salinBtn.textContent = "Salin email";
+  }, 2200);
+}
+
+salinBtn.addEventListener("click", function () {
+  const emailEl = document.getElementById("emailTeks");
+  // trim() membuang spasi dan baris kosong di sekitar teks email pada HTML
+  const email = emailEl.textContent.trim();
+
+  salinTeks(email).then(function () {
     salinBtn.textContent = "Tersalin yaaa ><";
 
     const kotak = salinBtn.getBoundingClientRect();
-    hujanEmoji(
-      kotak.left + kotak.width / 2,
-      kotak.top
-    );
-
-    setTimeout(function () {
-      salinBtn.textContent = "Salin email";
-    }, 2000);
-
+    hujanEmoji(kotak.left + kotak.width / 2, kotak.top);
+    kembalikanTombolSalin();
   }).catch(function () {
+    pilihTeks(emailEl);
     salinBtn.textContent = "Salin manual yaa";
+    kembalikanTombolSalin();
   });
 });
 
@@ -238,7 +305,7 @@ function hujanEmoji(x, y) {
   }
 }
 
-// Efek klik pada foto TANPA suara cekrek
+// Efek klik pada foto, tanpa suara dan tanpa goyang
 const fotoBtn = document.getElementById("fotoBtn");
 
 fotoBtn.addEventListener("click", function (e) {
@@ -248,10 +315,6 @@ fotoBtn.addEventListener("click", function (e) {
     e.clientX || kotak.left + kotak.width / 2,
     e.clientY || kotak.top + kotak.height / 3
   );
-
-  fotoBtn.classList.remove("goyang");
-  void fotoBtn.offsetWidth;
-  fotoBtn.classList.add("goyang");
 
   jepret();
   setTimeout(jepret, 220);
@@ -274,7 +337,8 @@ function pasangTema(nama) {
 let temaAwal = "pink";
 
 try {
-  temaAwal = localStorage.getItem("tema") || "pink";
+  const tersimpan = localStorage.getItem("tema");
+  if (["pink", "lilac", "peach"].includes(tersimpan)) temaAwal = tersimpan;
 } catch (e) {
   // Abaikan jika penyimpanan ditolak
 }
@@ -298,8 +362,6 @@ const kurangiGerak = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
 
-let pengulang = null;
-
 function jepret() {
   if (kurangiGerak) return;
 
@@ -308,33 +370,43 @@ function jepret() {
   fotoBtn.classList.add("jepret");
 }
 
-// Animasi otomatis saat kursor diarahkan ke foto
+// Satu kilat kamera saat kursor diarahkan ke foto
 fotoBtn.addEventListener("pointerenter", function (e) {
   if (e.pointerType !== "mouse") return;
-
   jepret();
-  pengulang = setInterval(jepret, 1100);
 });
 
-fotoBtn.addEventListener("pointerleave", function () {
-  clearInterval(pengulang);
+// Satu kilat kamera saat foto difokus lewat keyboard
+fotoBtn.addEventListener("focus", function () {
+  if (fotoBtn.matches(":focus-visible")) jepret();
 });
 
-export const dataProyek = [
-  {
-    nama: "KostKu",
-    jenis: "Website pemesanan kost",
-    deskripsi: "Website untuk membantu pencari kost melihat pilihan kamar dan melakukan pemesanan.",
-    teknologi: ["HTML", "CSS", "JavaScript"],
-    gambar: "img/kostku.png",
-    tautan: { demo: "", kode: "" }
-  },
-  {
-    nama: "Pulse",
-    jenis: "Website",
-    deskripsi: "Proyek website Pulse buatanku.",
-    teknologi: [],
-    gambar: "img/pulse.png",
-    tautan: { demo: "", kode: "" }
+// Menandai menu sesuai bagian yang sedang dibaca
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+
+  const tautan = Array.from(menu.querySelectorAll('a[href^="#"]'));
+  const bagian = document.querySelectorAll("main > section[id]");
+
+  function tandai(id) {
+    tautan.forEach(function (a) {
+      if (a.hash === "#" + id) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    });
   }
-];
+
+  const pengamat = new IntersectionObserver(function (daftar) {
+    daftar.forEach(function (entri) {
+      if (entri.isIntersecting) tandai(entri.target.id);
+    });
+  }, { rootMargin: "-35% 0px -55% 0px" });
+
+  bagian.forEach(function (b) { pengamat.observe(b); });
+
+  // Bagian Kontak pendek, jadi saat halaman mentok di bawah tandai Kontak
+  window.addEventListener("scroll", function () {
+    const dasar = window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 4;
+    if (dasar && bagian.length) tandai(bagian[bagian.length - 1].id);
+  }, { passive: true });
+})();
