@@ -319,3 +319,22 @@ fotoBtn.addEventListener("pointerenter", function (e) {
 fotoBtn.addEventListener("pointerleave", function () {
   clearInterval(pengulang);
 });
+
+export const dataProyek = [
+  {
+    nama: "KostKu",
+    jenis: "Website pemesanan kost",
+    deskripsi: "Website untuk membantu pencari kost melihat pilihan kamar dan melakukan pemesanan.",
+    teknologi: ["HTML", "CSS", "JavaScript"],
+    gambar: "img/kostku.png",
+    tautan: { demo: "", kode: "" }
+  },
+  {
+    nama: "Pulse",
+    jenis: "Website",
+    deskripsi: "Proyek website Pulse buatanku.",
+    teknologi: [],
+    gambar: "img/pulse.png",
+    tautan: { demo: "", kode: "" }
+  }
+];
